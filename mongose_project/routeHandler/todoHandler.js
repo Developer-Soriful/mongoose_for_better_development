@@ -1,7 +1,10 @@
 // todoHandler.js
 const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
-
+const todoSchema = require("../schemas/todoSchema");
+const e = require("express");
+const Todo = mongoose.model("Todo", todoSchema);
 // GET ALL TODOS
 router.get("/", (req, res) => {
   // business logic to get all todos
@@ -15,6 +18,17 @@ router.get(":/id", (req, res) => {
 // CREATE A TODO
 router.post("/", (req, res) => {
   // business logic to create a todo
+  const newTodo = new Todo(req.body);
+
+  newTodo.save((error, savedTodo) => {
+    if (error) {
+      return res.status(500).json({ error: "Failed to create todo" });
+    } else {
+      res
+        .status(201)
+        .json({ message: "Todo created successfully", todo: savedTodo });
+    }
+  });
 });
 
 // CREATE MULITPLE TODOS
